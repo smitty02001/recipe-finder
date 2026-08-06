@@ -1,0 +1,119 @@
+@if (selection.selectedCount() === 0) {
+  <div class="empty-state">
+    <mat-icon class="empty-state__icon">kitchen</mat-icon>
+    <h1>No ingredients selected yet</h1>
+    <p>Head back and choose what's in your kitchen to see matching recipes.</p>
+    <a mat-flat-button color="primary" routerLink="/">
+      <mat-icon>egg_alt</mat-icon>
+      Pick Ingredients
+    </a>
+  </div>
+} @else if (matching.matches().length === 0) {
+  <div class="empty-state">
+    <mat-icon class="empty-state__icon">search_off</mat-icon>
+    <h1>No recipes found</h1>
+    <p>Try selecting a few more ingredients to find a matching recipe.</p>
+    <a mat-flat-button color="primary" routerLink="/">
+      <mat-icon>egg_alt</mat-icon>
+      Add Ingredients
+    </a>
+  </div>
+} @else {
+  <div class="results">
+    @if (matching.readyToCook().length > 0) {
+      <section class="results__section">
+        <h2 class="results__heading">
+          <mat-icon>check_circle</mat-icon>
+          Ready to cook
+        </h2>
+        <div class="results__grid">
+          @for (match of matching.readyToCook(); track match.recipe.id) {
+            <ng-container *ngTemplateOutlet="recipeCard; context: { $implicit: match }" />
+          }
+        </div>
+      </section>
+    }
+
+    @if (matching.almostThere().length > 0) {
+      <section class="results__section">
+        <h2 class="results__heading">
+          <mat-icon>shopping_basket</mat-icon>
+          Almost there
+        </h2>
+        <div class="results__grid">
+          @for (match of matching.almostThere(); track match.recipe.id) {
+            <ng-container *ngTemplateOutlet="recipeCard; context: { $implicit: match }" />
+          }
+        </div>
+      </section>
+    }
+
+    @if (matching.otherMatches().length > 0) {
+      <section class="results__section">
+        <h2 class="results__heading">
+          <mat-icon>lightbulb</mat-icon>
+          More ideas
+        </h2>
+        <div class="results__grid">
+          @for (match of matching.otherMatches(); track match.recipe.id) {
+            <ng-container *ngTemplateOutlet="recipeCard; context: { $implicit: match }" />
+          }
+        </div>
+      </section>
+    }
+  </div>
+}
+
+<ng-template #recipeCard let-match>
+  <a [routerLink]="['/recipe', match.recipe.id]" class="recipe-card-link">
+    <mat-card appearance="outlined" class="recipe-card">
+      <div class="recipe-card__header">
+        <span class="recipe-card__icon">{{ match.recipe.icon }}</span>
+        <div>
+          <h3 class="recipe-card__title">{{ match.recipe.name }}</h3>
+          <p class="recipe-card__description">{{ match.recipe.description }}</p>
+        </div>
+      </div>
+
+      <div class="recipe-card__meta">
+        <mat-chip-set>
+          <mat-chip disabled>
+            <mat-icon matChipAvatar>schedule</mat-icon>
+            {{ match.recipe.timeMinutes }} min
+          </mat-chip>
+          <mat-chip disabled>
+            <mat-icon matChipAvatar>groups</mat-icon>
+            {{ match.recipe.servings }} servings
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="recipe-card__match">
+        <mat-progress-bar
+          mode="determinate"
+          [value]="match.matchPercent * 100"
+          [color]="match.matchPercent === 1 ? 'primary' : 'accent'"
+        />
+        <span class="recipe-card__match-label">
+          {{ matchPercentLabel(match) }} match
+          @if (match.missingRequired.length > 0) {
+            &middot; missing {{ match.missingRequired.length }}
+          }
+        </span>
+      </div>
+
+      <div class="recipe-card__actions">
+        <button mat-button color="primary">
+          View Recipe
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+        @if (match.missingRequired.length > 0) {
+          <button mat-stroked-button (click)="addMissingToShoppingList(match, $event)">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add missing
+          </button>
+        }
+      </div>
+    </mat-card>
+  </a>
+</ng-template>

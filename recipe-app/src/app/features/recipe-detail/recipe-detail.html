@@ -1,0 +1,95 @@
+@if (match(); as m) {
+  <div class="detail">
+    <a mat-button routerLink="/results" class="detail__back">
+      <mat-icon>arrow_back</mat-icon>
+      Back to recipes
+    </a>
+
+    <div class="detail__header">
+      <span class="detail__icon">{{ m.recipe.icon }}</span>
+      <div>
+        <h1 class="detail__title">{{ m.recipe.name }}</h1>
+        <p class="detail__description">{{ m.recipe.description }}</p>
+      </div>
+    </div>
+
+    <mat-chip-set class="detail__meta">
+      <mat-chip disabled>
+        <mat-icon matChipAvatar>schedule</mat-icon>
+        {{ m.recipe.timeMinutes }} min
+      </mat-chip>
+      <mat-chip disabled>
+        <mat-icon matChipAvatar>groups</mat-icon>
+        {{ m.recipe.servings }} servings
+      </mat-chip>
+      <mat-chip disabled>
+        <mat-icon matChipAvatar>category</mat-icon>
+        {{ m.recipe.category }}
+      </mat-chip>
+    </mat-chip-set>
+
+    <mat-card appearance="outlined" class="detail__card">
+      <h2 class="detail__section-title">
+        Ingredients
+        <span class="detail__match-badge">{{ matchPercentLabel() }} match</span>
+      </h2>
+      <mat-list>
+        @for (item of m.recipe.ingredients; track item.ingredientId) {
+          <mat-list-item>
+            <mat-icon
+              matListItemIcon
+              [class.detail__icon--have]="isHave(item.ingredientId)"
+              [class.detail__icon--missing]="!isHave(item.ingredientId)"
+            >
+              {{ isHave(item.ingredientId) ? 'check_circle' : 'remove_shopping_cart' }}
+            </mat-icon>
+            <span matListItemTitle>
+              {{ ingredientName(item.ingredientId) }}
+              @if (item.optional) {
+                <span class="detail__optional">(optional)</span>
+              }
+            </span>
+            <span matListItemLine class="detail__quantity">{{ item.quantity }}</span>
+          </mat-list-item>
+        }
+      </mat-list>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="detail__card">
+      <h2 class="detail__section-title">Steps</h2>
+      <ol class="detail__steps">
+        @for (step of m.recipe.steps; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </mat-card>
+
+    @if (m.missingRequired.length > 0) {
+      <mat-card appearance="outlined" class="detail__action-bar">
+        <div>
+          <strong>Missing {{ m.missingRequired.length }} ingredient{{ m.missingRequired.length === 1 ? '' : 's' }}</strong>
+          <p class="detail__action-bar-hint">Add them to your shopping list to pick up later.</p>
+        </div>
+        <button mat-flat-button color="primary" (click)="addMissingToShoppingList()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to Shopping List
+        </button>
+      </mat-card>
+    } @else {
+      <mat-card appearance="outlined" class="detail__action-bar detail__action-bar--ready">
+        <mat-icon>celebration</mat-icon>
+        <strong>You have everything you need. Enjoy cooking!</strong>
+      </mat-card>
+    }
+  </div>
+} @else {
+  <div class="empty-state">
+    <mat-icon class="empty-state__icon">search_off</mat-icon>
+    <h1>Recipe not found</h1>
+    <p>Try picking ingredients again to see matching recipes.</p>
+    <a mat-flat-button color="primary" routerLink="/">
+      <mat-icon>egg_alt</mat-icon>
+      Pick Ingredients
+    </a>
+  </div>
+}

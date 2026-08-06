@@ -1,0 +1,68 @@
+<mat-sidenav-container class="app-shell">
+  @if (!isHandset()) {
+    <mat-sidenav mode="side" opened class="app-nav" [fixedInViewport]="true">
+      <div class="app-nav__brand">
+        <mat-icon>restaurant</mat-icon>
+        <span>Recipe Finder</span>
+      </div>
+      <mat-nav-list>
+        @for (item of navItems; track item.path) {
+          <a
+            mat-list-item
+            [routerLink]="item.path"
+            routerLinkActive="app-nav__link--active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          >
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+            @if (item.path === '/shopping-list' && shoppingList.uncheckedCount() > 0) {
+              <span matListItemMeta class="app-nav__badge">{{ shoppingList.uncheckedCount() }}</span>
+            }
+          </a>
+        }
+      </mat-nav-list>
+    </mat-sidenav>
+  }
+
+  <mat-sidenav-content [class.app-content--with-bottom-nav]="isHandset()">
+    <mat-toolbar color="primary" class="app-toolbar">
+      <mat-icon class="app-toolbar__icon">restaurant</mat-icon>
+      <span>Recipe Finder</span>
+      <span class="app-toolbar__spacer"></span>
+      <a
+        mat-icon-button
+        routerLink="/shopping-list"
+        aria-label="Open shopping list"
+        [matBadge]="shoppingList.uncheckedCount() > 0 ? shoppingList.uncheckedCount() : null"
+        matBadgeColor="accent"
+        matBadgeSize="small"
+      >
+        <mat-icon>shopping_cart</mat-icon>
+      </a>
+    </mat-toolbar>
+
+    <main class="app-main">
+      <router-outlet />
+    </main>
+
+    @if (isHandset()) {
+      <nav class="bottom-nav">
+        @for (item of navItems; track item.path) {
+          <a
+            class="bottom-nav__link"
+            [routerLink]="item.path"
+            routerLinkActive="bottom-nav__link--active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          >
+            <mat-icon
+              [matBadge]="item.path === '/shopping-list' && shoppingList.uncheckedCount() > 0 ? shoppingList.uncheckedCount() : null"
+              matBadgeColor="accent"
+              matBadgeSize="small"
+            >{{ item.icon }}</mat-icon>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    }
+  </mat-sidenav-content>
+</mat-sidenav-container>

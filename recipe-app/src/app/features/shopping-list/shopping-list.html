@@ -1,0 +1,58 @@
+@if (shoppingList.totalCount() === 0) {
+  <div class="empty-state">
+    <mat-icon class="empty-state__icon">shopping_cart</mat-icon>
+    <h1>Your shopping list is empty</h1>
+    <p>Add missing ingredients from a recipe to build your list.</p>
+    <a mat-flat-button color="primary" routerLink="/results">
+      <mat-icon>restaurant_menu</mat-icon>
+      Browse Recipes
+    </a>
+  </div>
+} @else {
+  <div class="shopping">
+    <div class="shopping__header">
+      <h1>Shopping List</h1>
+      <div class="shopping__header-actions">
+        <button mat-button (click)="shoppingList.clearChecked()" [disabled]="shoppingList.uncheckedCount() === shoppingList.totalCount()">
+          Clear checked
+        </button>
+        <button mat-button color="warn" (click)="shoppingList.clearAll()">
+          Clear all
+        </button>
+      </div>
+    </div>
+
+    <p class="shopping__summary">
+      {{ shoppingList.uncheckedCount() }} of {{ shoppingList.totalCount() }} items left to buy
+    </p>
+
+    @for (group of groups(); track group.category) {
+      <mat-card appearance="outlined" class="shopping__card">
+        <h2 class="shopping__category">{{ group.category }}</h2>
+        <mat-list>
+          @for (item of group.items; track item.ingredientId) {
+            <mat-list-item class="shopping__item" [class.shopping__item--checked]="item.checked">
+              <mat-checkbox
+                matListItemIcon
+                [checked]="item.checked"
+                (change)="shoppingList.toggle(item.ingredientId)"
+              />
+              <span matListItemTitle>{{ ingredientName(item.ingredientId) }}</span>
+              <span matListItemLine class="shopping__meta">
+                {{ item.quantity }} &middot; for {{ item.recipeNames.join(', ') }}
+              </span>
+              <button
+                matListItemMeta
+                mat-icon-button
+                aria-label="Remove item"
+                (click)="shoppingList.remove(item.ingredientId)"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card>
+    }
+  </div>
+}

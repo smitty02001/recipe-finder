@@ -1,0 +1,126 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.detail__back {
+  align-self: flex-start;
+}
+
+.detail__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.detail__icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.detail__title {
+  margin: 0 0 0.25rem;
+  font: var(--mat-sys-headline-small);
+}
+
+.detail__description {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.detail__meta {
+  flex-wrap: wrap;
+}
+
+.detail__card {
+  padding: 1rem 1.25rem;
+}
+
+.detail__section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: var(--mat-sys-title-medium);
+  margin: 0 0 0.25rem;
+}
+
+.detail__match-badge {
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-primary);
+}
+
+.detail__icon--have {
+  color: var(--mat-sys-primary);
+}
+
+.detail__icon--missing {
+  color: var(--mat-sys-error);
+}
+
+.detail__optional {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.85em;
+}
+
+.detail__quantity {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.detail__steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.detail__action-bar {
+  position: sticky;
+  bottom: calc(var(--bottom-offset, 0px) + 0.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+
+  &-hint {
+    margin: 0.15rem 0 0;
+    color: var(--mat-sys-on-surface-variant);
+    font: var(--mat-sys-body-small);
+  }
+
+  &--ready {
+    justify-content: center;
+    color: var(--mat-sys-primary);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 3rem 1rem;
+  color: var(--mat-sys-on-surface-variant);
+
+  &__icon {
+    font-size: 3rem;
+    height: 3rem;
+    width: 3rem;
+  }
+
+  h1 {
+    font: var(--mat-sys-title-large);
+    color: var(--mat-sys-on-surface);
+    margin: 0;
+  }
+
+  a {
+    margin-top: 0.75rem;
+  }
+}
