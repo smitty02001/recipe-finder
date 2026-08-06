@@ -1,6 +1,6 @@
 @if (selection.selectedCount() === 0) {
   <div class="empty-state">
-    <mat-icon class="empty-state__icon">kitchen</mat-icon>
+    <span class="empty-state__icon"><mat-icon>kitchen</mat-icon></span>
     <h1>No ingredients selected yet</h1>
     <p>Head back and choose what's in your kitchen to see matching recipes.</p>
     <a mat-flat-button color="primary" routerLink="/">
@@ -10,7 +10,7 @@
   </div>
 } @else if (matching.matches().length === 0) {
   <div class="empty-state">
-    <mat-icon class="empty-state__icon">search_off</mat-icon>
+    <span class="empty-state__icon"><mat-icon>search_off</mat-icon></span>
     <h1>No recipes found</h1>
     <p>Try selecting a few more ingredients to find a matching recipe.</p>
     <a mat-flat-button color="primary" routerLink="/">
@@ -22,8 +22,8 @@
   <div class="results">
     @if (matching.readyToCook().length > 0) {
       <section class="results__section">
-        <h2 class="results__heading">
-          <mat-icon>check_circle</mat-icon>
+        <h2 class="results__heading results__heading--ready">
+          <span class="results__heading-icon"><mat-icon>check_circle</mat-icon></span>
           Ready to cook
         </h2>
         <div class="results__grid">
@@ -36,8 +36,8 @@
 
     @if (matching.almostThere().length > 0) {
       <section class="results__section">
-        <h2 class="results__heading">
-          <mat-icon>shopping_basket</mat-icon>
+        <h2 class="results__heading results__heading--almost">
+          <span class="results__heading-icon"><mat-icon>shopping_basket</mat-icon></span>
           Almost there
         </h2>
         <div class="results__grid">
@@ -50,8 +50,8 @@
 
     @if (matching.otherMatches().length > 0) {
       <section class="results__section">
-        <h2 class="results__heading">
-          <mat-icon>lightbulb</mat-icon>
+        <h2 class="results__heading results__heading--other">
+          <span class="results__heading-icon"><mat-icon>lightbulb</mat-icon></span>
           More ideas
         </h2>
         <div class="results__grid">
@@ -66,7 +66,7 @@
 
 <ng-template #recipeCard let-match>
   <a [routerLink]="['/recipe', match.recipe.id]" class="recipe-card-link">
-    <mat-card appearance="outlined" class="recipe-card">
+    <mat-card appearance="outlined" class="recipe-card" [class.recipe-card--ready]="match.matchPercent === 1">
       <div class="recipe-card__header">
         <span class="recipe-card__icon">{{ match.recipe.icon }}</span>
         <div>

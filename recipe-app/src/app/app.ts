@@ -1,12 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { Component, ViewChild, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Breakpoints, BreakpointObserver } from '@angular/cdk/layout';
-import { map } from 'rxjs';
+import { filter, map } from 'rxjs';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenavContent, MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatBadgeModule } from '@angular/material/badge';
 import { ShoppingListService } from './core/services/shopping-list.service';
@@ -41,9 +41,21 @@ const NAV_ITEMS: NavItem[] = [
 })
 export class App {
   private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly iconRegistry = inject(MatIconRegistry);
+  private readonly router = inject(Router);
   protected readonly shoppingList = inject(ShoppingListService);
 
+  @ViewChild(MatSidenavContent) private sidenavContent?: MatSidenavContent;
+
   protected readonly navItems = NAV_ITEMS;
+
+  constructor() {
+    this.iconRegistry.setDefaultFontSetClass('material-symbols-outlined');
+
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
+      this.sidenavContent?.getElementRef().nativeElement.scrollTo({ top: 0 });
+    });
+  }
 
   protected readonly isHandset = toSignal(
     this.breakpointObserver.observe(Breakpoints.Handset).pipe(map((result) => result.matches)),

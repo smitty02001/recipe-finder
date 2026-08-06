@@ -1,8 +1,11 @@
 <div class="picker">
-  <h1 class="picker__title">What's in your kitchen?</h1>
-  <p class="picker__hint">
-    Select the ingredients you have on hand, then find matching recipes.
-  </p>
+  <div class="picker__hero">
+    <span class="picker__eyebrow">Recipe Finder</span>
+    <h1 class="picker__title">What's in your kitchen?</h1>
+    <p class="picker__hint">
+      Select the ingredients you have on hand, then find matching recipes.
+    </p>
+  </div>
 
   <mat-form-field appearance="outline" class="picker__search">
     <mat-label>Search ingredients</mat-label>
@@ -18,10 +21,15 @@
   @for (group of categoryGroups(); track group.category) {
     <mat-expansion-panel class="picker__panel" [expanded]="true">
       <mat-expansion-panel-header>
-        <mat-panel-title>{{ group.category }}</mat-panel-title>
+        <mat-panel-title>
+          <span class="picker__panel-icon">
+            <mat-icon>{{ group.icon }}</mat-icon>
+          </span>
+          {{ group.category }}
+        </mat-panel-title>
         <mat-panel-description>
           @if (group.selectedCount > 0) {
-            {{ group.selectedCount }} selected
+            <span class="picker__panel-count">{{ group.selectedCount }} selected</span>
           }
         </mat-panel-description>
       </mat-expansion-panel-header>

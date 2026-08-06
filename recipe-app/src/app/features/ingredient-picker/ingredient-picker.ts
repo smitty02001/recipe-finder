@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatCardModule } from '@angular/material/card';
-import { INGREDIENTS } from '../../core/data/ingredients.data';
+import { CATEGORY_ICONS, INGREDIENTS } from '../../core/data/ingredients.data';
 import { Ingredient, IngredientCategory } from '../../core/models/ingredient.model';
 import { IngredientSelectionService } from '../../core/services/ingredient-selection.service';
 
@@ -22,6 +22,7 @@ const CATEGORY_ORDER: IngredientCategory[] = [
 
 interface CategoryGroup {
   category: IngredientCategory;
+  icon: string;
   ingredients: Ingredient[];
   selectedCount: number;
 }
@@ -56,7 +57,7 @@ export class IngredientPicker {
           (term === '' || ingredient.name.toLowerCase().includes(term)),
       );
       const selectedCount = ingredients.filter((i) => selectedIds.has(i.id)).length;
-      return { category, ingredients, selectedCount };
+      return { category, icon: CATEGORY_ICONS[category], ingredients, selectedCount };
     }).filter((group) => group.ingredients.length > 0);
   });
 
@@ -69,6 +70,6 @@ export class IngredientPicker {
   }
 
   protected findRecipes(): void {
-    this.router.navigateByUrl('/results');
+    void this.router.navigateByUrl('/results');
   }
 }

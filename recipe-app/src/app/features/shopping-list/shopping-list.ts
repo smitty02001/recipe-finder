@@ -6,12 +6,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
-import { INGREDIENT_MAP } from '../../core/data/ingredients.data';
+import { CATEGORY_ICONS, INGREDIENT_MAP } from '../../core/data/ingredients.data';
+import { IngredientCategory } from '../../core/models/ingredient.model';
 import { ShoppingListService } from '../../core/services/shopping-list.service';
 import { ShoppingItem } from '../../core/models/shopping-item.model';
 
 interface ShoppingGroup {
   category: string;
+  icon: string;
   items: ShoppingItem[];
 }
 
@@ -40,7 +42,11 @@ export class ShoppingList {
       list.push(item);
       byCategory.set(category, list);
     }
-    return [...byCategory.entries()].map(([category, items]) => ({ category, items }));
+    return [...byCategory.entries()].map(([category, items]) => ({
+      category,
+      icon: CATEGORY_ICONS[category as IngredientCategory] ?? 'category',
+      items,
+    }));
   });
 
   protected ingredientName(ingredientId: string): string {

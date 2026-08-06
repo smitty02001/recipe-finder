@@ -1,4 +1,14 @@
-import { Ingredient } from '../models/ingredient.model';
+import { Ingredient, IngredientCategory } from '../models/ingredient.model';
+
+export const CATEGORY_ICONS: Record<IngredientCategory, string> = {
+  Produce: 'nutrition',
+  Protein: 'set_meal',
+  'Dairy & Eggs': 'egg_alt',
+  'Grains & Pasta': 'grain',
+  Pantry: 'kitchen',
+  'Herbs & Spices': 'eco',
+  'Condiments & Oils': 'water_drop',
+};
 
 export const INGREDIENTS: Ingredient[] = [
   // Produce

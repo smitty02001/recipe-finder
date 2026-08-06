@@ -13,10 +13,35 @@ html {
         primary: mat.$orange-palette,
         tertiary: mat.$green-palette,
       ),
-      typography: Roboto,
+      typography: 'Plus Jakarta Sans',
       density: 0,
     )
   );
+
+  // --- Premium design tokens -------------------------------------------
+  // Note: light-dark()'s two branches must both be fully-formed <color>
+  // values (its argument grammar doesn't accept raw HSL component lists),
+  // so each tier bakes its own alpha in rather than sharing one base color.
+  --shadow-tint-soft: light-dark(hsla(220, 14%, 15%, 0.06), hsla(0, 0%, 0%, 0.35));
+  --shadow-tint-mid: light-dark(hsla(220, 14%, 15%, 0.1), hsla(0, 0%, 0%, 0.45));
+  --shadow-tint-strong: light-dark(hsla(220, 14%, 15%, 0.16), hsla(0, 0%, 0%, 0.55));
+
+  --shadow-sm: 0 1px 2px var(--shadow-tint-soft), 0 1px 1px var(--shadow-tint-soft);
+  --shadow-md:
+    0 10px 24px -10px var(--shadow-tint-mid),
+    0 2px 6px -2px var(--shadow-tint-soft);
+  --shadow-lg:
+    0 24px 48px -16px var(--shadow-tint-strong),
+    0 8px 16px -8px var(--shadow-tint-mid);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 140ms var(--ease-standard);
+  --transition-standard: 220ms var(--ease-standard);
 }
 
 body {
@@ -26,14 +51,23 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  // The two custom properties below already resolve to the correct light or
+  // dark value on their own (Angular Material's tokens use light-dark()
+  // internally), so a plain gradient here adapts to the color scheme too —
+  // wrapping it in our own light-dark() would be invalid since its two
+  // branches must be the same CSS value type (both colors, not color+image).
+  background: linear-gradient(180deg, var(--mat-sys-surface-container-low) 0%, var(--mat-sys-surface) 340px);
+  background-attachment: fixed;
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
 }
+
 *,
 *::before,
 *::after {
@@ -43,6 +77,148 @@ body {
 html,
 body {
   overflow-x: hidden;
+}
+
+::selection {
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+}
+
+// Slim, unobtrusive scrollbars — reads as considerably more premium than
+// the default chunky OS scrollbar, especially on desktop.
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mat-sys-outline-variant);
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mat-sys-outline);
+  background-clip: content-box;
+}
+
+// ---------------------------------------------------------------------
+// Global Angular Material overrides — pushes stock M3 components toward
+// a sleeker, more premium feel: softer large-radius surfaces, layered
+// shadows instead of flat outlines, and slightly bolder typography on
+// interactive controls.
+// ---------------------------------------------------------------------
+
+.mat-mdc-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 1px solid var(--mat-sys-outline-variant) !important;
+  transition:
+    box-shadow var(--transition-standard),
+    transform var(--transition-standard),
+    border-color var(--transition-standard);
+}
+
+.mat-expansion-panel {
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--mat-sys-outline-variant);
+  overflow: hidden;
+
+  &:not([class*='mat-elevation-z']) {
+    box-shadow: var(--shadow-sm) !important;
+  }
+}
+
+.mat-expansion-panel-header {
+  font-weight: 600 !important;
+  padding: 0 1.25rem !important;
+}
+
+mat-panel-title {
+  display: flex !important;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+mat-panel-description {
+  flex: 0 0 auto !important;
+  justify-content: flex-end;
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button {
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  padding-inline: 1.25rem !important;
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button {
+  box-shadow: var(--shadow-sm) !important;
+
+  &:hover {
+    box-shadow: var(--shadow-md) !important;
+  }
+}
+
+.mat-mdc-button {
+  font-weight: 600 !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+.mat-mdc-icon-button {
+  border-radius: var(--radius-pill) !important;
+}
+
+.mat-mdc-chip {
+  border-radius: var(--radius-pill) !important;
+  font-weight: 500 !important;
+}
+
+.mat-toolbar {
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.mat-form-field.mat-form-field-appearance-outline {
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-radius: 0;
+  }
+
+  .mdc-notched-outline__leading {
+    border-start-start-radius: var(--radius-pill) !important;
+    border-end-start-radius: var(--radius-pill) !important;
+  }
+
+  .mdc-notched-outline__trailing {
+    border-start-end-radius: var(--radius-pill) !important;
+    border-end-end-radius: var(--radius-pill) !important;
+  }
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.mat-mdc-progress-bar {
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  height: 8px !important;
 }
 
 /* You can add global styles to this file, and also import other style files */

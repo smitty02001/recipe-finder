@@ -2,21 +2,28 @@
   @if (!isHandset()) {
     <mat-sidenav mode="side" opened class="app-nav" [fixedInViewport]="true">
       <div class="app-nav__brand">
-        <mat-icon>restaurant</mat-icon>
-        <span>Recipe Finder</span>
+        <span class="brand-badge">
+          <mat-icon>restaurant</mat-icon>
+        </span>
+        <div class="app-nav__brand-text">
+          <span class="app-nav__brand-name">Recipe Finder</span>
+          <span class="app-nav__brand-tag">Cook with what you have</span>
+        </div>
       </div>
-      <mat-nav-list>
+      <mat-nav-list class="app-nav__list">
         @for (item of navItems; track item.path) {
           <a
-            mat-list-item
+            class="app-nav__link"
             [routerLink]="item.path"
             routerLinkActive="app-nav__link--active"
             [routerLinkActiveOptions]="{ exact: item.path === '/' }"
           >
-            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-            <span matListItemTitle>{{ item.label }}</span>
+            <span class="app-nav__link-icon">
+              <mat-icon>{{ item.icon }}</mat-icon>
+            </span>
+            <span class="app-nav__link-label">{{ item.label }}</span>
             @if (item.path === '/shopping-list' && shoppingList.uncheckedCount() > 0) {
-              <span matListItemMeta class="app-nav__badge">{{ shoppingList.uncheckedCount() }}</span>
+              <span class="app-nav__badge">{{ shoppingList.uncheckedCount() }}</span>
             }
           </a>
         }
@@ -25,9 +32,11 @@
   }
 
   <mat-sidenav-content [class.app-content--with-bottom-nav]="isHandset()">
-    <mat-toolbar color="primary" class="app-toolbar">
-      <mat-icon class="app-toolbar__icon">restaurant</mat-icon>
-      <span>Recipe Finder</span>
+    <mat-toolbar class="app-toolbar">
+      <span class="brand-badge brand-badge--sm">
+        <mat-icon>restaurant</mat-icon>
+      </span>
+      <span class="app-toolbar__title">Recipe Finder</span>
       <span class="app-toolbar__spacer"></span>
       <a
         mat-icon-button
@@ -54,11 +63,13 @@
             routerLinkActive="bottom-nav__link--active"
             [routerLinkActiveOptions]="{ exact: item.path === '/' }"
           >
-            <mat-icon
-              [matBadge]="item.path === '/shopping-list' && shoppingList.uncheckedCount() > 0 ? shoppingList.uncheckedCount() : null"
-              matBadgeColor="accent"
-              matBadgeSize="small"
-            >{{ item.icon }}</mat-icon>
+            <span class="bottom-nav__icon">
+              <mat-icon
+                [matBadge]="item.path === '/shopping-list' && shoppingList.uncheckedCount() > 0 ? shoppingList.uncheckedCount() : null"
+                matBadgeColor="accent"
+                matBadgeSize="small"
+              >{{ item.icon }}</mat-icon>
+            </span>
             <span>{{ item.label }}</span>
           </a>
         }

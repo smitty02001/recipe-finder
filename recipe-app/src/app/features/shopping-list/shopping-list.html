@@ -1,6 +1,6 @@
 @if (shoppingList.totalCount() === 0) {
   <div class="empty-state">
-    <mat-icon class="empty-state__icon">shopping_cart</mat-icon>
+    <span class="empty-state__icon"><mat-icon>shopping_cart</mat-icon></span>
     <h1>Your shopping list is empty</h1>
     <p>Add missing ingredients from a recipe to build your list.</p>
     <a mat-flat-button color="primary" routerLink="/results">
@@ -28,7 +28,10 @@
 
     @for (group of groups(); track group.category) {
       <mat-card appearance="outlined" class="shopping__card">
-        <h2 class="shopping__category">{{ group.category }}</h2>
+        <h2 class="shopping__category">
+          <span class="shopping__category-icon"><mat-icon>{{ group.icon }}</mat-icon></span>
+          {{ group.category }}
+        </h2>
         <mat-list>
           @for (item of group.items; track item.ingredientId) {
             <mat-list-item class="shopping__item" [class.shopping__item--checked]="item.checked">

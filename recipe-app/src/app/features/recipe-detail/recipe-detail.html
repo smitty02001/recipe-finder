@@ -8,6 +8,7 @@
     <div class="detail__header">
       <span class="detail__icon">{{ m.recipe.icon }}</span>
       <div>
+        <span class="detail__category">{{ m.recipe.category }}</span>
         <h1 class="detail__title">{{ m.recipe.name }}</h1>
         <p class="detail__description">{{ m.recipe.description }}</p>
       </div>
@@ -22,10 +23,6 @@
         <mat-icon matChipAvatar>groups</mat-icon>
         {{ m.recipe.servings }} servings
       </mat-chip>
-      <mat-chip disabled>
-        <mat-icon matChipAvatar>category</mat-icon>
-        {{ m.recipe.category }}
-      </mat-chip>
     </mat-chip-set>
 
     <mat-card appearance="outlined" class="detail__card">
@@ -36,13 +33,14 @@
       <mat-list>
         @for (item of m.recipe.ingredients; track item.ingredientId) {
           <mat-list-item>
-            <mat-icon
+            <span
               matListItemIcon
-              [class.detail__icon--have]="isHave(item.ingredientId)"
-              [class.detail__icon--missing]="!isHave(item.ingredientId)"
+              class="detail__ingredient-icon"
+              [class.detail__ingredient-icon--have]="isHave(item.ingredientId)"
+              [class.detail__ingredient-icon--missing]="!isHave(item.ingredientId)"
             >
-              {{ isHave(item.ingredientId) ? 'check_circle' : 'remove_shopping_cart' }}
-            </mat-icon>
+              <mat-icon>{{ isHave(item.ingredientId) ? 'check' : 'close' }}</mat-icon>
+            </span>
             <span matListItemTitle>
               {{ ingredientName(item.ingredientId) }}
               @if (item.optional) {
@@ -84,7 +82,7 @@
   </div>
 } @else {
   <div class="empty-state">
-    <mat-icon class="empty-state__icon">search_off</mat-icon>
+    <span class="empty-state__icon"><mat-icon>search_off</mat-icon></span>
     <h1>Recipe not found</h1>
     <p>Try picking ingredients again to see matching recipes.</p>
     <a mat-flat-button color="primary" routerLink="/">
